@@ -2,7 +2,10 @@
 - ClassPathXmlApplicationContext
 - FileSystemXmlApplicationContext
 
-by providing the location for the XML bean configuration metadata. Below we are using `ClassPathXmlApplicationContext`:
+by providing the location for the XML bean configuration metadata. 
+One can define the configuration metadata in Groovy DSL as well. In that case we make use of `GenericGroovyApplicationContext` to create an instance of `ApplicationContext`
+
+Below we are using `ClassPathXmlApplicationContext`:
 
 ### my-beans.xml
 ```
