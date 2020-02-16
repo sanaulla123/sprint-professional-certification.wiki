@@ -3,6 +3,7 @@
 - FileSystemXmlApplicationContext
 
 by providing the location for the XML bean configuration metadata. 
+
 One can define the configuration metadata in Groovy DSL as well. In that case we make use of `GenericGroovyApplicationContext` to create an instance of `ApplicationContext`
 
 Below we are using `ClassPathXmlApplicationContext`:
@@ -49,8 +50,11 @@ public class IoCContainerDemo {
     public static void main(String[] args) {
         ApplicationContext applicationContext = 
                 new ClassPathXmlApplicationContext("my-beans.xml");
-        MyService myServiceBean = (MyService) applicationContext.getBean("myServiceBean");
+        MyService myServiceBean = (MyService) 
+                applicationContext.getBean("myServiceBean");
         myServiceBean.doSomeWork();
     }
 }
 ```
+
+You can see from the above code that we can access any bean we need by using the `getBean` method. 
