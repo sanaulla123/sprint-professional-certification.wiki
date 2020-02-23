@@ -27,3 +27,22 @@ Bean definition:
           class="info.sanaulla.MyServiceWithStaticMethod"
           factory-method="getInstance"></bean>
 ```
+**Instantiation with instance factory method**
+Let us create a static factory bean which gives us an instance of `MyService`
+```
+public class ServiceFactory {
+    private static MyService myService = 
+            new MyService("Using factory bean");
+
+    public MyService getMyService() {
+        return myService;
+
+    }
+}
+```
+Let's declare this bean in the XML and use it to define the `MyService` bean:
+```
+<bean id="factoryBean" class="info.sanaulla.ServiceFactory"></bean>
+    <bean id="myServiceUsingFactory" factory-bean="factoryBean" 
+          factory-method="getMyService"/>
+```
