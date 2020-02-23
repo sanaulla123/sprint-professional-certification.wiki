@@ -4,7 +4,7 @@
 **Instantiation with a Constructor**
 - default constructor might be needed for bean creation
 
-** Instantiation with static factory method **
+**Instantiation with static factory method**
 ```
 public class MyServiceWithStaticMethod {
 
