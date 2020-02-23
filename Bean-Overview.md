@@ -43,6 +43,6 @@ public class ServiceFactory {
 Let's declare this bean in the XML and use it to define the `MyService` bean:
 ```
 <bean id="factoryBean" class="info.sanaulla.ServiceFactory"></bean>
-    <bean id="myServiceUsingFactory" factory-bean="factoryBean" 
+<bean id="myServiceUsingFactory" factory-bean="factoryBean" 
           factory-method="getMyService"/>
 ```
