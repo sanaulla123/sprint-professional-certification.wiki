@@ -1,7 +1,67 @@
-**Dependency Injection**
+## Dependency Injection
 It is a process where by the object define their dependencies through constructor arguments or arguments to factory method or using the setters of their properties. The container then initialized the object and it dependencies and then set's them using the available options. 
 
 Two options available:
 - Constructor based DI
 - Setter based DI
 
+### Constructor based DI
+- the dependencies are wired via the constructor of the bean:
+```
+public class MyBean {
+    private BeanOne beanOne;
+    private BeanTwo beanTwo;
+
+    public MyBean(BeanOne beanOne, BeanTwo beanTwo){
+        this.beanOne = beanOne;
+        this.beanTwo = beanTwo;
+    }
+
+    public void work(){
+        beanOne.work();;
+        beanTwo.work();
+    }
+}
+```
+Constructor DI in XML configuration can be achieved in multiple ways. Consider constructing the below bean via constructor DI
+```
+public class AnotherBean {
+    private String message;
+    private Integer times;
+
+    public AnotherBean(String message, Integer  times){
+        this.message = message;
+        this.times = times;
+    }
+
+    public void print(){
+        IntStream.range(1, times + 1)
+                .boxed()
+                .forEach(index -> System.out.println(this.message));
+    }
+}
+```
+- Using the type of the constructor argument
+```
+<bean id="anotherBean" class="info.sanaulla.di.AnotherBean">
+  <constructor-arg type="java.lang.Integer" value="3"/>
+  <constructor-arg type="java.lang.String" value="Hello World using type" />
+</bean>
+```
+If constructor arguments have same type then we use either the constructor argument name or constructor argument position in the argument list
+
+- Using the name of the constructor argument
+```
+<bean id="anotherBean3" class="info.sanaulla.di.AnotherBean">
+  <constructor-arg name="times" value="4"/>
+  <constructor-arg name="message" value="Hello world using name" />
+</bean>
+```
+
+- Using the index of the constructor argument
+```
+<bean id="anotherBean2" class="info.sanaulla.di.AnotherBean">
+  <constructor-arg index="1" value="4"/>
+  <constructor-arg index="0" value="Hello world using index" />
+</bean>
+```
