@@ -90,3 +90,8 @@ It's bean definition in XML is:
 ### Important Notes
 > Since you can mix constructor-based and setter-based DI, it is a good rule of thumb to use constructors for mandatory dependencies and setter methods or configuration methods for optional dependencies. Note that use of the @Required annotation on a setter method can be used to make the property be a required dependency; however, constructor injection with programmatic validation of arguments is preferable.
 
+### Dependency Resolution process
+- `ApplicationContext` is created and initialized with bean configuration metadata
+- Singleton scoped beans are created when the container is created, others are created when requested.
+- Runtime error might be seen when creating the dependency graph
+- If there is a circular dependency, it can be over come by using setting injection
