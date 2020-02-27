@@ -65,3 +65,24 @@ If constructor arguments have same type then we use either the constructor argum
   <constructor-arg index="0" value="Hello world using index" />
 </bean>
 ```
+### Setter based DI
+The dependencies are wired by calling the setter methods of the properties after the bean object has been instantiated. Consider the bean below:
+```
+public class SetterBasedBean {
+    private BeanOne beanOne;
+
+    public void setBeanOne(BeanOne beanOne){
+        this.beanOne = beanOne;
+    }
+    public BeanOne getBeanOne(){
+        return this.beanOne;
+    }
+}
+```
+It's bean definition in XML is:
+```
+<bean id="beanOne" class="info.sanaulla.di.BeanOne"></bean>
+<bean id="setterBean" class="info.sanaulla.di.SetterBasedBean">
+  <property name="beanOne" ref="beanOne" />
+</bean>
+```
