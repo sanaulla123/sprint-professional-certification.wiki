@@ -95,3 +95,27 @@ It's bean definition in XML is:
 - Singleton scoped beans are created when the container is created, others are created when requested.
 - Runtime error might be seen when creating the dependency graph
 - If there is a circular dependency, it can be over come by using setting injection
+
+### Dependencies and configuration
+Different types of values that can be injected for constructor args and properties:
+- references to other managed beans
+- primitives like int, long, double and string
+- collections
+- null and empty string
+
+#### Using `idref`
+- Beans refer to other beans using their `id` attribute value like:
+```
+<bean id="myBean" class =""> </bean>
+<bean id="myOtherBean" class="">
+  <property name="myBeanProp" value="myBean" />
+</bean>
+```
+The same can be achieved using the `idref` attribute like:
+```
+<bean id="myOtherBean" class="">
+  <property name="myBeanProp">
+    <idref bean="myBean" />
+  </property>
+</bean>
+```
