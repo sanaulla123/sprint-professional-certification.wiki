@@ -11,4 +11,4 @@
 - [Dependency Injection using annotations]()
 - [Component Scanning, Stereotypes]()
 - [Scopes for Spring bean? Default Scope?]()
-- []
+- [Are beans lazily or eagerly instantiated by default? How do you alter this behavior?]()
