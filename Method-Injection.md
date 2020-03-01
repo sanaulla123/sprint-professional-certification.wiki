@@ -4,7 +4,9 @@
 - there are two solutions for this problem:
    - Making the singleton bean aware of the container so that it can request a newer non-singleton instance from the container
    - Lookup method injection where the container override's abstract method on the container managed bean and returns the desired bean instance from the container. 
+- Lookup method injection is not possible in cases where beans are configured in a configuration class with `@Bean` annotation. Because in this case the Spring container is not responsible for the initialization of the bean and hence it doesn't create a subclass at runtime.
 
 Let us look at these solutions below:
 
 ### Making bean container aware
+### Lookup Method Injection
