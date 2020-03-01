@@ -1,3 +1,4 @@
+- Use `autowire` or `default-autowire` (at the `<beans>` level) to select the mode of autowiring. Permissible values include- no, byName, byType, constructor.
 - Use `autowire-candidate` to true or false to include or exclude the bean in autowiring (Setting this to false is only specific to byType and doesn't prevent autowiring byName)
 - Use `default-autowire-candidate` to set the autowiring selection at the beans level. Can you regular expression to match all the beans. The `autowire-candidate` at the bean level takes precedence.
 - The attributes above help in selecting the candidates for autowiring i.e in declaring whether the bean is available to be injected via autowiring or not.
