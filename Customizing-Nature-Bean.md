@@ -13,7 +13,7 @@
   - `@PreDestroy`
   - `destroy` method of `DisposableBean`
   - `destroy-method`
-- Lifecycle of Bean using interfaces- 
+- Startup and shutdown hooks in Lifecycle of Bean using interfaces- 
   - Lifecycle - start, stop, isRunning
   - LifecycleProcessor 
   - SmartLifecycleProcessor
