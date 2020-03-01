@@ -1,0 +1,14 @@
+### Different Ways to control lifecycle behavior
+- Beans can implement `IntializingBean` and `DisposableBean` interfaces. Override `afterPropertiesSet` for hooking into after initialization and `destroy` for hooking into before destruction
+- Using `@PostConstruct` and `@PreDestroy` is the preferred approach
+- Another approach by using `init-method`, `destory-method` or `default-init-method`, `default-destroy-method` in XML and by passing the init method name to `@Bean` annotation via Java configuration. 
+
+- Order of execution of initialization, if all methods are used together is:
+  - `@PostConstruct` annotation
+  - `afterPropertiesSet` method of `InitializingBean`
+  - `init-method`
+
+- Order of execution of destroy:
+  - `@PreDestroy`
+  - `destroy` method of `DisposableBean`
+  - `destroy-method`
