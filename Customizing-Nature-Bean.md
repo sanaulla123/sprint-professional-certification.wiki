@@ -17,3 +17,7 @@
   - Lifecycle - start, stop, isRunning
   - LifecycleProcessor 
   - SmartLifecycleProcessor
+
+- Shutting down IoC container
+ - Gracefully shutdown IoC container by calling `registerShutdownHook()` method available in `ConfigurableApplicationContext`
+
