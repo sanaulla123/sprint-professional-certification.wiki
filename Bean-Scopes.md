@@ -35,5 +35,8 @@ Check this wiki for more information on using [Method Injection](https://github.
 - Use `<aop:scoped-proxy />` between the scoped `<bean>` tag to enable proxy for that object.
 
 ### Custom Scopes
+- Custom scope should implement the `org.springframework.beans.factory.config.Scope` interface
+- Register the custom scope with a name using the method in the `ConfigurableBeanFactory` - either by using `ApplicationContext` instance or in XML
+
 
 
