@@ -15,5 +15,25 @@ The last four scopes from above are relevant only in a web aware spring applicat
 ### Prototype Scope
 - a new bean instance is created each time the bean is requested either via injecting into another bean or by explicitly calling `getBean`
 - Prototype - for all stateful beans and Singleton for all stateless beans
+- complete lifecycle of prototype is not managed. Only instantiation is done and initialization methods are called. And then container doesn't keep a record of it.
+-  Destruction lifecycle methods are not called. Client is responsible for cleaning up resources in prototype beans.
+
+### Singleton beans with prototype bean dependencies
+Check this wiki for more information on using [Method Injection](https://github.com/sanaulla123/sprint-professional-certification/wiki/Method-Injection)
+
+### Web aware scopes
+- Request, Session, Application and WebSocket scopes fall under this (when using `XmlWebApplicationContext`)
+- Important classes involved in this `DispatcherServlet`, `RequestContextListener`, `RequestContextFilter`, `WebApplicationInitializer`
+- Application scope is like singleton but at servletcontext level. A servlet context can have multiple application contexts. 
+
+### Scoped Beans as dependencies
+- Relevant when a shorter lived bean is injected into a longer lived scope bean like session scope injected into singleton.
+- The same problem we faced between Singleton - Prototype is applicable to other scopes as well.
+- To overcome the problem we use proxy object. 
+- A proxy object with same public interface as the scoped object is injected. Any calls on the proxy will fetch the real object from relevant scope and invoke the method on the real object.
+- Using this proxy object with prototype scope will result in new prototype object on every method call on proxy.
+- Use `<aop:scoped-proxy />` between the scoped `<bean>` tag to enable proxy for that object.
+
+### Custom Scopes
 
 
