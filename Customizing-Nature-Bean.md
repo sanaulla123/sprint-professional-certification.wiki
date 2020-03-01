@@ -21,3 +21,9 @@
 - Shutting down IoC container
  - Gracefully shutdown IoC container by calling `registerShutdownHook()` method available in `ConfigurableApplicationContext`
 
+### `ApplicationContextAware` and `BeanNameAware`
+- When a bean implements `ApplicationContextAware` it gets access to the `ApplicationContext` instance
+- `BeanNameAware` provides the name of the bean used in it's definition
+- There are other `Aware` interfaces
+
+
