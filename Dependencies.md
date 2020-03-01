@@ -119,3 +119,6 @@ The same can be achieved using the `idref` attribute like:
   </property>
 </bean>
 ```
+
+- Use `depends-on` to enforce the initialization order between beans
+- `lazy-init` on single bean definition or `default-lazy-init` at the beans level for Lazy initialized beans
